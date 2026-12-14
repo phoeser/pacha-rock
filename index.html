@@ -113,7 +113,7 @@ li.trk.versteckt .name{opacity:.45;text-decoration:line-through}
     <form class="card" id="brief">
       <h2>Briefing</h2>
       <div class="grid2">
-        <label class="fld">Album<select name="album"><option value="derap">Pacha Deutschrap (Reggae, Rap &amp; Hip-Hop)</option><option value="roots">No Place for Hate (Roots Reggae)</option><option value="licht">Licht an (Akustik-Pop)</option><option value="reggae">Reggaeton de Sudamérica</option><option value="herz">Herzarbeit (Deutschpop)</option><option value="ewp">Pachapunk – Erste Welt Probleme</option><option value="punk">Laut &amp; Klar (Deutschpunk)</option><option value="neu">Gracias por la Noche (Latin, Spanisch)</option><option value="neues">Neues Album …</option></select></label>
+        <label class="fld">Album<select name="album"><option value="derap">Pacha Deutschrap (Reggae, Rap &amp; Hip-Hop)</option><option value="roots">No Place for Hate (Roots Reggae)</option><option value="licht">Licht an (Akustik-Pop)</option><option value="reggae">Reggaeton de Sudamérica</option><option value="herz">Herzarbeit (Deutschpop)</option><option value="ewp">Pachapunk – Erste Welt Probleme</option><option value="neu">Gracias por la Noche (Latin, Spanisch)</option><option value="neues">Neues Album …</option></select></label>
         <label class="fld">Arbeitstitel / Thema<input name="titel" placeholder="z. B. Sonntag am See"></label>
         <label class="fld">Genre<input name="genre" placeholder="z. B. Roots Reggae, One Drop"></label>
         <label class="fld">Tempo<select name="tempo"><option>passend zum Beispiel</option><option>langsam</option><option>mittel</option><option>schnell</option><option>sehr schnell</option></select></label>
@@ -131,19 +131,6 @@ li.trk.versteckt .name{opacity:.45;text-decoration:line-through}
       <div class="msg" id="ordmsg"></div>
       <ul class="orders" id="orders"><li>Lade …</li></ul>
     </div>
-  </section>
-  <section id="buch" class="buch">
-    <header>
-      <div class="artist">Paul Höser · Hörbuch-Vorschau</div>
-      <h1>Vibe <span class="hl">Coding</span></h1>
-      <p class="lede">mit Claude Code für Nicht-Programmierer. Ich programmiere nicht. Ich beschreibe. Gelesen mit Pauls KI-Stimme – die erste Stunde: Vorwort bis Kapitel 3.</p>
-      <div class="meta"></div>
-    </header>
-    <button class="play-all" type="button">▶ Alles abspielen</button>
-    <details class="kap">
-      <summary><span class="kap-zu">Kapitel anzeigen</span><span class="kap-auf">Kapitel einklappen</span></summary>
-      <ol></ol>
-    </details>
   </section>
   <section id="bio" class="buch" style="--c:#2f8b6a">
     <header>
@@ -253,19 +240,6 @@ li.trk.versteckt .name{opacity:.45;text-decoration:line-through}
       <ol></ol>
     </details>
   </section>
-  <section id="punk" class="punk" style="--c:var(--punk)">
-    <header>
-      <div class="artist">Pachapaul · Deutschpunk</div>
-      <h1>Laut <span class="hl">&amp;</span> Klar</h1>
-      <p class="lede">Gegen rechts – und gegen den Frust im Alltag.</p>
-      <div class="meta"></div>
-    </header>
-    <button class="play-all" type="button">▶ Alles abspielen</button>
-    <details class="kap">
-      <summary><span class="kap-zu">Songs anzeigen</span><span class="kap-auf">Songs einklappen</span></summary>
-      <ol></ol>
-    </details>
-  </section>
   <section id="lena" class="lena">
     <header>
       <div class="artist">KI-Demo · ERGO Direktvertrieb</div>
@@ -276,7 +250,7 @@ li.trk.versteckt .name{opacity:.45;text-decoration:line-through}
     <button class="play-all" type="button" id="lena-start">🎙 Mit Lena sprechen</button>
     <div id="lena-slot"></div>
   </section>
-  <footer>Zwischenstand – noch nicht veröffentlicht. Pacha Rock ist erschienen und hier nicht mehr gelistet.</footer>
+  <footer>Zwischenstand – noch nicht veröffentlicht. Veröffentlichtes (Pacha Rock, Laut &amp; Klar, Hörbuch Vibe Coding) ist hier nicht mehr gelistet.</footer>
 </div>
 <div class="dock" id="dock" hidden>
   <div class="dock-in">
@@ -292,28 +266,6 @@ li.trk.versteckt .name{opacity:.45;text-decoration:line-through}
 <audio id="audio" preload="none"></audio>
 <script>
 const A={
- buch:[["Vorwort",550,"Wie alles anfing – drei Projekte, die das Buch tragen","hoerbuch/00-vorwort.mp3?v=4"],
-       ["So nutzt du dieses Buch",220,"Aufbau, drei Lesewege, Einstieg in Teil 1","hoerbuch/01-so-nutzt-du-dieses-buch.mp3?v=4"],
-       ["Kapitel 1: Was Claude Code eigentlich ist",866,"Chatbot oder Agent, die vier Hände, der Fissel-Test","hoerbuch/02-kapitel-1.mp3?v=4"],
-       ["Kapitel 2: Einrichten",1051,"Speicher, Abo, App, Ordner und der erste Konnektor","hoerbuch/03-kapitel-2.mp3?v=4"],
-       ["Kapitel 3: Das erste Gespräch",944,"Briefen lassen, Plan lesen, die sechs Haltepunkte","hoerbuch/04-kapitel-3.mp3?v=4"],
-       ["Teil 2 · Kapitel 4: Gute Aufträge",907,"Ziel, Kontext, Beispiel, Abnahme – und welche Aufgaben du abgibst","hoerbuch/05-kapitel-4.mp3?v=4"],
-       ["Kapitel 5: Das Gedächtnis des Projekts",1008,"Persönliche Anweisungen, Projektdatei, Arbeitsstand, sieben Grundregeln","hoerbuch/06-kapitel-5.mp3?v=4"],
-       ["Kapitel 6: Sicher arbeiten",1126,"Sechs Gewohnheiten, die sechs Haltepunkte, Sicherheits-Check","hoerbuch/07-kapitel-6.mp3?v=4"],
-       ["Kapitel 7: Wenn es hakt",952,"Fehler lesen lassen, Sackgasse erkennen, Notfallzettel","hoerbuch/08-kapitel-7.mp3?v=4"],
-       ["Teil 3 · Kapitel 8: Ordnung im Dateichaos",1092,"Fotos sortieren in sechs Schritten, Zählung und Stichprobe","hoerbuch/10-kapitel-8.mp3?v=4"],
-       ["Kapitel 9: Eine eigene App",981,"Huckepack: Etappen, Bezahlung, Karte – Prototyp ist kein Produkt","hoerbuch/11-kapitel-9.mp3?v=4"],
-       ["Kapitel 10: KI schaut hin",1039,"Tischtennis-App: Videoauswertung, „nicht beurteilbar“, Feedback","hoerbuch/12-kapitel-10.mp3?v=4"],
-       ["Kapitel 11: Stimmen und Musik",1111,"Podcast mit Stimmklon, Musikalben als Pachapaul, Rechte","hoerbuch/13-kapitel-11.mp3?v=4"],
-       ["Kapitel 12: Vom Mitlesen zum Posten",1050,"Social Post-Planner, „menschlicher machen“, Ausbaustufen","hoerbuch/14-kapitel-12.mp3?v=4"],
-       ["Kapitel 13: Automatisch erledigt",967,"Morgenbriefing, Vermietungs-Agent, Stufenmodell","hoerbuch/15-kapitel-13.mp3?v=4"],
-       ["Teil 4 · Kapitel 14: Werkzeuge anschließen",988,"Konnektor, Make, Browser – und eigene Daten als MCP-Server","hoerbuch/17-kapitel-14.mp3?v=4"],
-       ["Kapitel 15: Eigene Skills",912,"Gespeicherte Qualitätsstandards, Drei-Mal-Regel, die Beschreibung entscheidet","hoerbuch/18-kapitel-15.mp3?v=4"],
-       ["Kapitel 16: Mehrere Agenten, ein Ziel",1002,"Agenten-Teams, Kostenregel, Probelauf","hoerbuch/19-kapitel-16.mp3?v=4"],
-       ["Kapitel 17: Claude und Co., die Alternativen",1307,"Codex, Cursor, Antigravity, Grok – fair vergleichen","hoerbuch/20-kapitel-17.mp3?v=4"],
-       ["Kapitel 18: Dein 30-Tage-Plan",859,"Vier Wochen, vier Ziele","hoerbuch/21-kapitel-18.mp3?v=4"],
-       ["Nachwort: Ich beschreibe. Du auch?",199,"Vom Macher zum Dirigenten","hoerbuch/22-nachwort.mp3?v=4"],
-       ["Über den Autor",106,"Paul Höser – und der Hinweis auf die Begleitseite","hoerbuch/23-ueber-den-autor.mp3?v=4"]],
  bio:[["Vorwort",243,"Entwurf V0 vom 15.11.2026 – Eigentlich fit, aber platt","biobuch/bio-v1-00-vorwort.mp3?v=1"],["Kapitel 1: Magnesium, Vitamin C, Zink",275,"Entwurf V0 vom 15.11.2026 – der Weg, den fast jeder geht","biobuch/bio-v1-kap01.mp3?v=1"],["Kapitel 2: Vom Spickzettel zu Biohacking Kompakt",244,"Entwurf V0 vom 15.11.2026","biobuch/bio-v1-kap02.mp3?v=1"],["Kapitel 3: Wo ich mich informiert habe",213,"Entwurf V0 vom 15.11.2026","biobuch/bio-v1-kap03.mp3?v=1"],["Kapitel 4: Supplements",596,"Entwurf V0 vom 15.11.2026 – meine Basis, mein Extrembeispiel und was ich weglassen würde","biobuch/bio-v1-kap04.mp3?v=1"],["Kapitel 5: Messen statt raten",348,"Entwurf V0 vom 15.11.2026 – Blutwerte und ein Stack nach Maß","biobuch/bio-v1-kap05.mp3?v=1"],["Kapitel 6: Schlaf und Training",476,"Entwurf V0 vom 15.11.2026 – die unterschätzten Hebel","biobuch/bio-v1-kap06.mp3?v=1"],["Kapitel 7: Wearables und Waagen",243,"Entwurf V0 vom 15.11.2026 – was die Daten wirklich bringen","biobuch/bio-v1-kap07.mp3?v=1"],["Kapitel 8: Fasten",311,"Entwurf V0 vom 15.11.2026 – eine Woche ohne Essen und 16 Stunden Pause","biobuch/bio-v1-kap08.mp3?v=1"],["Kapitel 9: Sauna und Kälte",281,"Entwurf V0 vom 15.11.2026 – morgens kalt, abends warm","biobuch/bio-v1-kap09.mp3?v=1"],["Kapitel 10: Licht und Morgenroutine",328,"Entwurf V0 vom 15.11.2026 – die kleinen Dinge","biobuch/bio-v1-kap10.mp3?v=1"],["Kapitel 11: Mein Tennisarm",463,"Entwurf V0 vom 15.11.2026 – viele Wege, ein Ergebnis","biobuch/bio-v1-kap11.mp3?v=1"],["Kapitel 12: Testosteron",438,"Entwurf V0 vom 15.11.2026 – der erste große Schritt","biobuch/bio-v1-kap12.mp3?v=1"],["Kapitel 13: INUSpherese",386,"Entwurf V0 vom 15.11.2026 – das Heftigste, was ich gemacht habe","biobuch/bio-v1-kap13.mp3?v=1"],["Kapitel 14: Peptide",452,"Entwurf V0 vom 15.11.2026 – was sie sind und warum ich vorsichtig bleibe","biobuch/bio-v1-kap14.mp3?v=1"],["Kapitel 15: Heilung und Abwehr",544,"Entwurf V0 vom 15.11.2026 – BPC-157, TB-500, GHK-Cu und Thymosin Alpha 1","biobuch/bio-v1-kap15.mp3?v=1"],["Kapitel 16: Stoffwechsel und Longevity",456,"Entwurf V0 vom 15.11.2026 – MOTS-c, SLU-PP-332, AICAR und Epithalon","biobuch/bio-v1-kap16.mp3?v=1"],["Kapitel 17: Abnehmen",519,"Entwurf V0 vom 15.11.2026 – Rückenwind statt Dauerlösung","biobuch/bio-v1-kap17.mp3?v=1"],["Kapitel 18: Gehirn und Schlaf",336,"Entwurf V0 vom 15.11.2026 – Semax, Selank, Adamax und DSIP","biobuch/bio-v1-kap18.mp3?v=1"],["Kapitel 19: Bräune",329,"Entwurf V0 vom 15.11.2026 – Melanotan 1 und 2, ein Treffer und ein Fehlschlag","biobuch/bio-v1-kap19.mp3?v=1"],["Kapitel 20: Wachstumshormon und seine Auslöser",437,"Entwurf V0 vom 15.11.2026 – angenehm, aber mit Respekt","biobuch/bio-v1-kap20.mp3?v=1"],["Kapitel 21: Was Männer mich fragen",239,"Entwurf V0 vom 15.11.2026","biobuch/bio-v1-kap21.mp3?v=1"],["Kapitel 22: Das Paket wirkt",300,"Entwurf V0 vom 15.11.2026 – aber was genau?","biobuch/bio-v1-kap22.mp3?v=1"]],
  derap:[["Großputz",225,"Erster Song – deutscher Ragga/Dancehall: Großputz im Kopf – Hass und Stress raus. Bläser, tiefer Bass, 94 BPM","pacharoots/grossputz.mp3"],["Im selben Takt",230,"Neu – Amapiano trifft Deutschrap: Log-Drum-Bass, Shaker, Großputz-Stimme, Frauen-Hook und Gruppen-Chöre – über Zusammenhalt","pacharoots/im-selben-takt.mp3"],["Zu viel",239,"Neu – harter orchestraler Deutschrap mit Dancehall-Groove (ca. 98 BPM): Pizzicato, Bläser, epischer Chor, Großputz-Stimme – über Reizüberflutung","pacharoots/zu-viel.mp3"],["Passt scho",225,"Neu – Münchner Gelassenheit: Marching-Drums, Bläser, Streicher, Mitsing-Chor (96 BPM)","pacharoots/passt-scho.mp3"],["Du hast recht",198,"Neu – trockener Sprechgesang, im Refrain Bläser-Stiche und Frauenchor: lieber den Freund behalten als das letzte Wort (95 BPM)","pacharoots/du-hast-recht.mp3"],["Lesebestätigung",225,"Neu – lässiger Afro-Dancehall-Rap: gezupfte Gitarre, Auto-Tune-Glanz, Frauen-Echo im Schluss-Refrain (98 BPM)","pacharoots/lesebestaetigung.mp3"],["Sonne an",230,"Neu – harter Amapiano-Rap mit Log-Drum und Shakern, Frauenstimme im Refrain: Zuversicht statt Weltuntergang (117 BPM)","pacharoots/sonne-an.mp3"],["Nur noch funktionieren",220,"Neu – ruhiger Reggae-Rap mit Frauenstimme, 88 BPM: immer gestresst, der Körper kommt nicht zur Ruhe – raus aus dem Funktionieren","pacharoots/nur-noch-funktionieren.mp3"],["Irgendwann am Meer",222,"Neu – orchestraler Dancehall-Pop mit Streichern und Frauenchor (102 BPM): der Traum vom Haus am Meer","pacharoots/irgendwann-am-meer.mp3"],["Komm vom Rand",212,"Neu – Dancehall mit Bläsern und Mitruf-Refrain (118 BPM): runter von der Wand, rauf auf die Tanzfläche","pacharoots/komm-vom-rand.mp3"]],
  neu:[["Un Baile Más",234,"Neu – Latin-Pop/Cha-Cha-Cha auf Spanisch wie im Beispiel: Nylon-Gitarre, Piano-Montunos, Trompete, „Na na na“-Chor","studio/un-baile-mas.mp3"],["Sigo de Pie",220,"Neu – emotionaler Pop-Rap auf Spanisch: raue Stimme, Spoken-Word-Strophen, großer Refrain mit 808 und Piano – über Durchhalten und Dankbarkeit","studio/sigo-de-pie.mp3"],["Todo Te Lo Debo",224,"Neu – Gospel-/R&B-Ballade auf Spanisch: Flügel, Gospel-Chor, raue Soulstimme – ein großes Danke","studio/todo-te-lo-debo.mp3"],["Nur noch ein Tanz (Bonus)",228,"Bonus – deutsche Fassung von „Un Baile Más“: Latin-Pop/Cha-Cha-Cha mit Hall-Ausklang","studio/nur-noch-ein-tanz.mp3"]],
@@ -343,20 +295,7 @@ const A={
        ["Elterngruppe",242,"Neu – 287 Nachrichten wegen eines Turnbeutels: schneller Pop-Punk mit Handy-Pings und Nein-Chor","pachapunk/elterngruppe.mp3?v=11"],
        ["Hafermilch ist aus",275,"Neu – Ska-Punk mit Bläsern: Café-Drama, am Ende gibt's Filterkaffee, schwarz","pachapunk/hafermilch-ist-aus-v2.mp3"],
        ["Elterntaxi",234,"Neu – schneller Punkrock mit Hupen: SUV-Stau vor dem Schultor","pachapunk/elterntaxi-v2.mp3"],
-       ["Sieben Abos, nix zu gucken",278,"Neu – Electro-Punk mit Synth-Bass, Cowbell und Fernbedienungs-Klicks: sieben Streamingdienste, nichts zu gucken","pachapunk/sieben-abos.mp3?v=11"]],
- punk:[["Nicht mit uns",149,"Gang-Vocals, 155 BPM – gegen rechte Parolen","lautundklar/01-ende.mp3"],
-       ["Nicht hier",208,"Rap-Strophen, Shout-Refrain","lautundklar/09-ende.mp3"],
-       ["Wir bleiben laut",144,"Hymne im Stil von Gehasst, verdammt, vergöttert","lautundklar/wir-bleiben-laut-ende.mp3"],
-       ["Nie genug",225,"Heisere Stimme – gegen die Profitgier","lautundklar/nie-genug-v2.mp3"],
-       ["Gipfelsturm",190,"Dreckiger Deutschrock – fette Riffs, raue Stimme","lautundklar/gipfelsturm-ende.mp3"],
-       ["Haltung",176,"Zu seinen Werten stehen – auch wenn es unbequem ist","lautundklar/05.mp3"],
-       ["Waschsalon",220,"Duett – frisch verliebt, Funk-Rock","lautundklar/07.mp3"],
-       ["Falsches Spiel",188,"Über Kollegen, die sich mit fremden Federn schmücken","lautundklar/falsches-spiel-qa.mp3"],
-       ["Ich bleib",184,"Punk-Frauenstimme – durchsetzen in der Männerwelt","lautundklar/06-ende.mp3"],
-       ["Wofür?",214,"Antikriegs-Hymne","lautundklar/wofuer-v2.mp3"],
-       ["Wie ein Kaktus",234,"Unplugged-Ballade – Männerfreundschaft","lautundklar/wie-ein-kaktus.mp3"],
-       ["Nicht leise",180,"Frauenstimme, Bass-Hook und Surf-Gitarre – eine Mama gibt nicht klein bei","lautundklar/nicht-leise-klar.mp3"],
-       ["Krieger mit Herz",244,"Neu (v4) – Kriegerenergie, gemeinsamer Kampf, der erste Schritt, Vater und Männergemeinschaft","lautundklar/herzenskrieger.mp3?v=4"]]
+       ["Sieben Abos, nix zu gucken",278,"Neu – Electro-Punk mit Synth-Bass, Cowbell und Fernbedienungs-Klicks: sieben Streamingdienste, nichts zu gucken","pachapunk/sieben-abos.mp3?v=11"]]
 };
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const $=id=>document.getElementById(id),audio=$("audio");let cur=null,idx=-1;
