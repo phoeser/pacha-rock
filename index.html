@@ -240,6 +240,19 @@ li.trk.versteckt .name{opacity:.45;text-decoration:line-through}
       <ol></ol>
     </details>
   </section>
+  <section id="punk" class="punk" style="--c:var(--punk)">
+    <header>
+      <div class="artist">Pachapaul · Deutschpunk · Extra</div>
+      <h1>Krieger <span class="hl">mit</span> Herz</h1>
+      <p class="lede">Zusatzsong zu „Laut &amp; Klar“ – das Album ist erschienen, dieser Song ist nicht drauf (bisher nur als Musikvideo auf YouTube).</p>
+      <div class="meta"></div>
+    </header>
+    <button class="play-all" type="button">▶ Alles abspielen</button>
+    <details class="kap">
+      <summary><span class="kap-zu">Songs anzeigen</span><span class="kap-auf">Songs einklappen</span></summary>
+      <ol></ol>
+    </details>
+  </section>
   <section id="lena" class="lena">
     <header>
       <div class="artist">KI-Demo · ERGO Direktvertrieb</div>
@@ -295,7 +308,8 @@ const A={
        ["Elterngruppe",242,"Neu – 287 Nachrichten wegen eines Turnbeutels: schneller Pop-Punk mit Handy-Pings und Nein-Chor","pachapunk/elterngruppe.mp3?v=11"],
        ["Hafermilch ist aus",275,"Neu – Ska-Punk mit Bläsern: Café-Drama, am Ende gibt's Filterkaffee, schwarz","pachapunk/hafermilch-ist-aus-v2.mp3"],
        ["Elterntaxi",234,"Neu – schneller Punkrock mit Hupen: SUV-Stau vor dem Schultor","pachapunk/elterntaxi-v2.mp3"],
-       ["Sieben Abos, nix zu gucken",278,"Neu – Electro-Punk mit Synth-Bass, Cowbell und Fernbedienungs-Klicks: sieben Streamingdienste, nichts zu gucken","pachapunk/sieben-abos.mp3?v=11"]]
+       ["Sieben Abos, nix zu gucken",278,"Neu – Electro-Punk mit Synth-Bass, Cowbell und Fernbedienungs-Klicks: sieben Streamingdienste, nichts zu gucken","pachapunk/sieben-abos.mp3?v=11"]],
+ punk:[["Krieger mit Herz",244,"Neu (v4) – Kriegerenergie, gemeinsamer Kampf, der erste Schritt, Vater und Männergemeinschaft","lautundklar/herzenskrieger.mp3?v=4"]]
 };
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
 const $=id=>document.getElementById(id),audio=$("audio");let cur=null,idx=-1;
