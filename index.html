@@ -54,6 +54,15 @@ input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
 .kap .kap-auf,.kap[open] .kap-zu{display:none}
 .kap[open] .kap-auf{display:inline}
 .kap summary:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.bfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+.bfold>summary::-webkit-details-marker{display:none}
+.bfold>summary::before{content:"▸";color:var(--c);transition:transform .15s}
+.bfold[open]>summary::before{transform:rotate(90deg)}
+.bfold>summary h2{margin:0}
+.bfold .bf-hint{color:var(--muted,#888);font-size:14px}
+.bfold[open] .bf-hint{display:none}
+.bfold>summary:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.bform{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .buch{--c:#7fb6d4}}
 :root[data-theme="dark"] .buch{--c:#7fb6d4}
 .lena{--c:#c4262e}
@@ -110,8 +119,9 @@ li.trk.versteckt .name{opacity:.45;text-decoration:line-through}
       <div class="tools"><label class="fld" style="flex:1;min-width:200px">Studio-Code<input id="pw" type="password" autocomplete="current-password" placeholder="nur für Änderungen nötig"></label>
         <label><input type="checkbox" id="showhidden"> ausgeblendete Songs zeigen</label></div>
     </div>
-    <form class="card" id="brief">
-      <h2>Briefing</h2>
+    <details class="card bfold" id="briefbox">
+      <summary><h2>Briefing</h2><span class="bf-hint">Neuen Song beauftragen</span></summary>
+    <form id="brief" class="bform">
       <div class="grid2">
         <label class="fld">Album<select name="album"><option value="derap">Pacha Deutschrap (Reggae, Rap &amp; Hip-Hop)</option><option value="roots">No Place for Hate (Roots Reggae)</option><option value="licht">Licht an (Akustik-Pop)</option><option value="reggae">Reggaeton de Sudamérica</option><option value="herz">Herzarbeit (Deutschpop)</option><option value="ewp">Pachapunk – Erste Welt Probleme</option><option value="neu">Gracias por la Noche (Latin, Spanisch)</option><option value="neues">Neues Album …</option></select></label>
         <label class="fld">Arbeitstitel / Thema<input name="titel" placeholder="z. B. Sonntag am See"></label>
@@ -126,6 +136,7 @@ li.trk.versteckt .name{opacity:.45;text-decoration:line-through}
       <button class="btn" type="submit">Jetzt produzieren</button>
       <div class="msg" id="briefmsg"></div>
     </form>
+    </details>
     <div class="card">
       <div class="ordtools"><h2>Aufträge</h2><button type="button" class="btn ghost" id="clrdone">Erledigte entfernen</button></div>
       <div class="msg" id="ordmsg"></div>
